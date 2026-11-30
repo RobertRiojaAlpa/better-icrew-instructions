@@ -1,4 +1,4 @@
-//v2
+//v3
 class DateUtils {
     static get $3_LETTER_CODES() { return ["JAN", "FEB", "MAR", "APR", "MAY", "JUN", "JUL", "AUG", "SEP", "OCT", "NOV", "DEC"]; }
 
@@ -28,5 +28,9 @@ class DateUtils {
             arr.push(new Date(dt));
         }
         return arr;
+    }
+
+    static nowDateOnly() {
+        return dayjs(new Date()).startOf("day").toDate();
     }
 }
