@@ -1,4 +1,4 @@
-//v9
+//v10
 class BidPeriodWithYear {
     constructor(bidPeriod, year) {
         this.bidPeriod = bidPeriod;
@@ -19,6 +19,8 @@ class BidPeriodWithYear {
 
     getEndDatePilotFormat() { return DateUtils.dateToPilotFormat(this.bidPeriod.getEndDate(this.year)); }
 
+	getPilotFormat() { return this.bidPeriod.get3LetterCode() + this.year2Digit(); }
+
     year2Digit() { return this.year % 100; }
 
     previous() { return this.bidPeriod.value > BidPeriods.JAN.value ? new BidPeriodWithYear(this.bidPeriod.previous(), this.year) : new BidPeriodWithYear(BidPeriods.DEC, this.year - 1); }
@@ -27,7 +29,5 @@ class BidPeriodWithYear {
 	
 	equals(bidPeriodWithYear) { return this.bidPeriod.value === bidPeriodWithYear.bidPeriod.value && this.year === bidPeriodWithYear.year; }
 
-	valueOf() {
-		return (this.year * 100) + this.bidPeriod.toInt();
-	}
+	valueOf() { return (this.year * 100) + this.bidPeriod.toInt(); }
 }
