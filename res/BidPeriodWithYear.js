@@ -1,4 +1,4 @@
-//v8
+//v9
 class BidPeriodWithYear {
     constructor(bidPeriod, year) {
         this.bidPeriod = bidPeriod;
@@ -28,6 +28,6 @@ class BidPeriodWithYear {
 	equals(bidPeriodWithYear) { return this.bidPeriod.value === bidPeriodWithYear.bidPeriod.value && this.year === bidPeriodWithYear.year; }
 
 	valueOf() {
-		return (this.year * 100) + bidPeriod.toInt();
+		return (this.year * 100) + this.bidPeriod.toInt();
 	}
 }
