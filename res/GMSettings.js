@@ -1,4 +1,4 @@
-//v37
+//v38
 class GMSettings {
     static GMSetting = class {
         constructor(name, defaultValue) {
@@ -85,6 +85,7 @@ class GMSettings {
 	//Appearance settings
 	static get APPEARANCE_FONT_SIZE() { return new this.GMSetting("appearanceFontSize", "md"); }
 	static get APPEARANCE_CONTROL_SIZE() { return new this.GMSetting("appearanceControlSize", "small"); }
+	static get APPEARANCE_COLOR_FILTER() { return new this.GMSetting("appearanceColorFilter", "none"); }
 
     //Page resolver settings
     static get PAGE_CURRENT() { return new this.GMSetting("pageCurrent", Pages.UNKNOWN); }
