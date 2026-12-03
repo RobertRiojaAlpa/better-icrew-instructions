@@ -1,4 +1,4 @@
-//v3
+//v4
 class BidPeriod {
 	//value is 1-indexed
 	constructor(value) {
@@ -11,7 +11,7 @@ class BidPeriod {
 
     static fromDate(date) { return new BidPeriod(BidPeriods.DATE_RANGES(date.getFullYear()).findIndex(r => date >= r[0] && date <= r[1]) + 1); }
 
-	static fromPilotFormat(pilotFormat) { return new BidPeriod(DateUtils.pilotFormatToDate(pilotFormat)); }
+	static fromPilotFormat(pilotFormat) { return BidPeriod.fromDate(DateUtils.pilotFormatToDate(pilotFormat)); }
 	
 	static now() { return this.fromDate(new Date()); }
 	
