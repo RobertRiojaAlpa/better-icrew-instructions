@@ -1,4 +1,4 @@
-//v38
+//v39
 class GMSettings {
     static GMSetting = class {
         constructor(name, defaultValue) {
@@ -243,6 +243,10 @@ class GMSettings {
 
 	static async getNumberOfActions() {
 		return (await GMSettings.ACTIONS_CONSUMABLE.get())?.length ?? 0;
+	}
+	
+	static async clearActions() {
+		await GMSettings.ACTIONS_CONSUMABLE.set([]);
 	}
 	
 	static async addPageResolverTestResult(page) {
