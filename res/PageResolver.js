@@ -1,4 +1,4 @@
-//v15
+//v16
 class PageResolver {
     static isOnPilotMainMenuPage(menu) {
         return menu === Menus.PILOT_MENU;
@@ -212,6 +212,11 @@ class PageResolver {
 				   || document.body.innerHTML.includes("Auto Accept On Duty:")
 			   )
 			   && document.body.innerHTML.includes("Process this request until");
+    }
+
+    static isOnPreferenceQualifiersPage(menu) {
+        return menu === Menus.ALPA_MENU
+			   && $("#Frame").children().first().val() === "Preference Qualifiers";
     }
 
     static isOnSwapPage(menu) {
@@ -499,6 +504,10 @@ class PageResolver {
 
         if(PageResolver.isOnSlpRequestDataPage(menu)) {
             return Pages.SLP_REQUEST_DATA;
+        }
+
+        if(PageResolver.isOnPreferenceQualifiersPage(menu)) {
+            return Pages.PREFERENCE_QUALIFIERS;
         }
 
         if(PageResolver.isOnSwapPage(menu)) {
