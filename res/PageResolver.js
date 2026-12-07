@@ -1,4 +1,4 @@
-//v13
+//v14
 class PageResolver {
     static isOnPilotMainMenuPage(menu) {
         return menu === Menus.PILOT_MENU;
@@ -197,7 +197,7 @@ class PageResolver {
     static isOnSlpSelectionPage(menu) {
         return menu === Menus.ALPA_MENU
 			   && $("#Frame").children().first().val()?.includes("Slip")
-			   && $("#Frame001").length;
+			   && $("#Frame001 > input.btn16").length;
     }
 
     static isOnSlpRequestsPage(menu) {
