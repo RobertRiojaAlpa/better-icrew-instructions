@@ -1,4 +1,4 @@
-//v16
+//v17
 class PageResolver {
     static isOnPilotMainMenuPage(menu) {
         return menu === Menus.PILOT_MENU;
@@ -216,7 +216,7 @@ class PageResolver {
 
     static isOnPreferenceQualifiersPage(menu) {
         return menu === Menus.ALPA_MENU
-			   && $("#Frame").children().first().val() === "Preference Qualifiers";
+			   && $(".fra1").children().first().val() === "Preference Qualifiers";
     }
 
     static isOnSwapPage(menu) {
