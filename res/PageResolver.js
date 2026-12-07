@@ -1,4 +1,4 @@
-//v10
+//v11
 class PageResolver {
     static isOnPilotMainMenuPage(menu) {
         return menu === Menus.PILOT_MENU;
@@ -192,6 +192,23 @@ class PageResolver {
         return menu === Menus.ALPA_MENU
                && !PageResolver.isOnPcsPage(menu)
                && document.body.innerHTML.includes("PILOT SLIP REQUESTS");
+    }
+
+    static isOnSlpSelectionPage(menu) {
+        return menu === Menus.ALPA_MENU
+			   && $("#Frame").children().first().val().includes("Slip")
+			   && $("#Frame001").length;
+    }
+
+    static isOnSlpRequestsPage(menu) {
+        return menu === Menus.ALPA_MENU
+			   && $(".tbl4 div:contains('PrefNbr')");
+    }
+
+    static isOnSlpRequestDataPage(menu) {
+        return menu === Menus.ALPA_MENU
+			   && document.body.innerHTML.includes("Auto accept on duty:")
+			   && document.body.innerHTML.includes("Process this request until");
     }
 
     static isOnSwapPage(menu) {
@@ -467,6 +484,18 @@ class PageResolver {
 
         if(PageResolver.isOnSlpPage(menu)) {
             return Pages.SLP;
+        }
+
+        if(PageResolver.isOnSlpSelectionPage(menu)) {
+            return Pages.SLP_SELECTION;
+        }
+
+        if(PageResolver.isOnSlpRequestsPage(menu)) {
+            return Pages.SLP_REQUESTS;
+        }
+
+        if(PageResolver.isOnSlpRequestDataPage(menu)) {
+            return Pages.SLP_REQUEST_DATA;
         }
 
         if(PageResolver.isOnSwapPage(menu)) {
