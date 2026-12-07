@@ -1,4 +1,4 @@
-//v14
+//v15
 class PageResolver {
     static isOnPilotMainMenuPage(menu) {
         return menu === Menus.PILOT_MENU;
@@ -207,7 +207,10 @@ class PageResolver {
 
     static isOnSlpRequestDataPage(menu) {
         return menu === Menus.ALPA_MENU
-			   && document.body.innerHTML.includes("Auto accept on duty:")
+			   && (
+				   document.body.innerHTML.includes("Auto accept on duty:")
+				   || document.body.innerHTML.includes("Auto Accept On Duty:")
+			   )
 			   && document.body.innerHTML.includes("Process this request until");
     }
 
