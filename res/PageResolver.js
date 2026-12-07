@@ -1,4 +1,4 @@
-//v11
+//v12
 class PageResolver {
     static isOnPilotMainMenuPage(menu) {
         return menu === Menus.PILOT_MENU;
@@ -202,7 +202,7 @@ class PageResolver {
 
     static isOnSlpRequestsPage(menu) {
         return menu === Menus.ALPA_MENU
-			   && $(".tbl4 div:contains('PrefNbr')");
+			   && $(".tbl4 div:contains('PrefNbr')").length;
     }
 
     static isOnSlpRequestDataPage(menu) {
