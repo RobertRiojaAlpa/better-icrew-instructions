@@ -1,4 +1,4 @@
-//v8
+//v9
 class Pages {
     static get UNKNOWN() { return "Unknown"; }
 
@@ -51,6 +51,10 @@ class Pages {
     static get UDD() { return "UDD"; }
 
     static get SLP() { return "SLP"; }
+	static get SLP_SELECTION() { return "SLP selection"; }
+	static get SLP_REQUESTS() { return "SLP requests"; }
+	static get SLP_REQUEST_DATA() { return "SLP request data"; }
+
     static get SWAP() { return "SWAP"; }
     static get LEAV() { return "LEAV"; }
     static get DTY() { return "DTY"; }
