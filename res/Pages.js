@@ -1,4 +1,4 @@
-//v10
+//v11
 class Pages {
     static get UNKNOWN() { return "Unknown"; }
 
@@ -51,7 +51,8 @@ class Pages {
     static get UDD() { return "UDD"; }
 
     static get SLP() { return "SLP"; }
-	static get SLP_SELECTION() { return "SLP selection"; }
+	static get SLP_SELECTION_LEVEL_1() { return "SLP selection level 1"; }
+	static get SLP_SELECTION_LEVEL_2() { return "SLP selection level 2"; }
 	static get SLP_REQUESTS() { return "SLP requests"; }
 	static get SLP_REQUEST_DATA() { return "SLP request data"; }
     static get PREFERENCE_QUALIFIERS() { return "Preference qualifiers"; }
