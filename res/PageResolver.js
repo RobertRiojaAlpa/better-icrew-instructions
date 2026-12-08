@@ -1,4 +1,4 @@
-//v17
+//v18
 class PageResolver {
     static isOnPilotMainMenuPage(menu) {
         return menu === Menus.PILOT_MENU;
@@ -194,8 +194,15 @@ class PageResolver {
                && document.body.innerHTML.includes("PILOT SLIP REQUESTS");
     }
 
-    static isOnSlpSelectionPage(menu) {
+    static isOnSlpSelectionLevel1Page(menu) {
         return menu === Menus.ALPA_MENU
+			   && $("#Frame").children().first().val() === "Slip Requests"
+			   && $("#Frame001 > input.btn16").length;
+    }
+
+    static isOnSlpSelectionLevel2Page(menu) {
+        return menu === Menus.ALPA_MENU
+			   && $("#Frame").children().first().val() !== "Slip Requests"
 			   && $("#Frame").children().first().val()?.includes("Slip")
 			   && $("#Frame001 > input.btn16").length;
     }
@@ -494,8 +501,12 @@ class PageResolver {
             return Pages.SLP;
         }
 
-        if(PageResolver.isOnSlpSelectionPage(menu)) {
-            return Pages.SLP_SELECTION;
+        if(PageResolver.isOnSlpSelectionLevel1Page(menu)) {
+            return Pages.SLP_SELECTION_LEVEL_1;
+        }
+
+        if(PageResolver.isOnSlpSelectionLevel2Page(menu)) {
+            return Pages.SLP_SELECTION_LEVEL_2;
         }
 
         if(PageResolver.isOnSlpRequestsPage(menu)) {
