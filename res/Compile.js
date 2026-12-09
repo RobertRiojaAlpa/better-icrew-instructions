@@ -527,6 +527,16 @@ class Compile {
         return [new TextBlock(text, false)];
     }
 
+	static getSlpRequestDataTextBlocks() {
+		let elements = $("#Frame").nextUntil(".btn11");
+
+		let charWidth = elements[1].offsetWidth / elements[1].innerText.length;
+		let charHeight = elements[1].offsetHeight;
+		let topOffset = parseInt(elements[0].style.top);
+
+		//TODO finish
+	}
+
 	static getPreferenceQualifiersTextBlocks() {
 		let text = document.getElementById("jacadaform").textContent.replaceAll("\xa0", " ").toUpperCase();
 		text = TextUtils.skipUntil(text, "   ");
