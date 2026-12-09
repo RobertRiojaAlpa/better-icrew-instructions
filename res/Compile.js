@@ -1,4 +1,4 @@
-//v35
+//v36
 class Compile {
     static viewInNewTab(textBlocks, tabTitle) {
         let html = "<style>body {margin: 0px;}</style>" + TextBlock.getHtmlFromTextBlocks(textBlocks);
@@ -526,6 +526,14 @@ class Compile {
 
         return [new TextBlock(text, false)];
     }
+
+	static getPreferenceQualifiersTextBlocks() {
+		let text = document.getElementById("jacadaform").textContent.replaceAll("\xa0", " ").toUpperCase();
+		text = TextUtils.skipUntil(text, "   ");
+		text = TextUtils.outputIncluding(text, "END OF DISPLAY");
+		
+		return [new TextBlock(text, true)];
+	}
 
     static getRphTextBlocks() {
         return [new TextBlock(document.getElementById("DataBox").innerText.replaceAll("\xa0", " "), false)];
