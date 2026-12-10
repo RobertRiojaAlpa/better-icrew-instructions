@@ -1,4 +1,4 @@
-//v60
+//v61
 class Compile {
     static viewInNewTab(textBlocks, tabTitle) {
         let html = "<style>body {margin: 0px;}</style>" + TextBlock.getHtmlFromTextBlocks(textBlocks);
@@ -528,7 +528,10 @@ class Compile {
     }
 
 	static getSlpRequestDataTextBlocks() {
+		//All inner-most elements, excluding tables
 		let elements = $("#Frame").nextUntil(".btn11").not("*:has(table)").find("*:not(:has(*))");
+		//Add back in tables
+		elements.add($("#Frame").nextUntil(".btn11").find("table"));
 
 		let charWidth = 5;
 		let lineHeight = 14;
@@ -552,8 +555,8 @@ class Compile {
 			}
 
 			//Handle tables as a special case
-			if(elements.eq(i).find("table").length) {
-				let table = elements.eq(i).find("table");
+			if(elements.eq(i).is("table")) {
+				let table = elements.eq(i);
 				
 				let rows = table.find("tr");
 				let lineCharIndex = 0;
