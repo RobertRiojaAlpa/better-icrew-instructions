@@ -1,4 +1,4 @@
-//v38
+//v39
 class Compile {
     static viewInNewTab(textBlocks, tabTitle) {
         let html = "<style>body {margin: 0px;}</style>" + TextBlock.getHtmlFromTextBlocks(textBlocks);
@@ -541,9 +541,11 @@ class Compile {
 			let elementCharIndex = Math.round(parseInt(elements.eq(i).css("left")) / charWidth);
 			let elementLineIndex = Math.round((parseInt(elements.eq(i).css("top")) - topOffset) / charWidth);
 
-			console.log(elementCharIndex, elementLineIndex);
+			if(elementCharIndex < 0 || elementLineIndex < 0) {
+				continue;
+			}
 
-			//output = TextUtils.replaceAt(output, elements.eq(i).text(), elementCharIndex, elementLineIndex);
+			output = TextUtils.replaceAt(output, elements.eq(i).text(), elementCharIndex, elementLineIndex);
 		}
 
 		console.log(output);
