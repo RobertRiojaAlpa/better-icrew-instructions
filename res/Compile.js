@@ -1,4 +1,4 @@
-//v53
+//v54
 class Compile {
     static viewInNewTab(textBlocks, tabTitle) {
         let html = "<style>body {margin: 0px;}</style>" + TextBlock.getHtmlFromTextBlocks(textBlocks);
@@ -554,21 +554,19 @@ class Compile {
 				
 				let rows = table.find("tr");
 				let lineCharIndex = 0;
-				let columnWidths = new Array(rows.eq(0).children().length);
+				let numColumns = rows.eq(0).children().length;
+				let columnWidths = new Array();
+
+				for(let j = 0; j < numColumns; j++) {
+					//Save the columns width based on the longest cell
+					columnWidths[j] = Math.max(...table.find("th:nth-child(" + j + "), td:nth-child(" + j + ")").map((i, e) => $(e).text().trim().length + 1).get());
+				}
 
 				for(let j = 0; j < rows.length; j++) {
 					let cellsInRow = rows.eq(j).find("th, td");
 
 					for(let k = 0; k < cellsInRow.length; k++) {
-						let cellText = cellsInRow.eq(k).text().trim() + " ";
-
-						//Save the columns width based on the longest cell
-						if(j == 0) {
-							columnWidths[k] = Math.max(...table.find("th:nth-child(" + k + "), td:nth-child(" + k + ")").map((i, e) => $(e).text().trim().length + 1).get());
-						//Make sure the cell is as wide as the column
-						} else {
-							cellText = cellText.padEnd(columnWidths[k], " ")
-						}
+						let cellText = cellsInRow.eq(k).text().trim().padEnd(columnWidths[k], " ");
 
 						output = TextUtils.replaceAt(output, cellText, elementCharIndex + lineCharIndex, elementLineIndex + j);
 						
