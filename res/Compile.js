@@ -1,4 +1,4 @@
-//v54
+//v55
 class Compile {
     static viewInNewTab(textBlocks, tabTitle) {
         let html = "<style>body {margin: 0px;}</style>" + TextBlock.getHtmlFromTextBlocks(textBlocks);
@@ -557,7 +557,7 @@ class Compile {
 				let numColumns = rows.eq(0).children().length;
 				let columnWidths = new Array();
 
-				for(let j = 0; j < numColumns; j++) {
+				for(let j = 1; j < numColumns + 1; j++) {
 					//Save the columns width based on the longest cell
 					columnWidths[j] = Math.max(...table.find("th:nth-child(" + j + "), td:nth-child(" + j + ")").map((i, e) => $(e).text().trim().length + 1).get());
 				}
