@@ -1,4 +1,4 @@
-//v56
+//v57
 class Compile {
     static viewInNewTab(textBlocks, tabTitle) {
         let html = "<style>body {margin: 0px;}</style>" + TextBlock.getHtmlFromTextBlocks(textBlocks);
@@ -572,6 +572,8 @@ class Compile {
 						output = TextUtils.replaceAt(output, cellText, elementCharIndex + lineCharIndex, elementLineIndex + j);
 						
 						lineCharIndex += cellText.length;
+
+						break;
 					}
 
 					lineCharIndex = 0;
