@@ -1,4 +1,4 @@
-//v36
+//v37
 class Compile {
     static viewInNewTab(textBlocks, tabTitle) {
         let html = "<style>body {margin: 0px;}</style>" + TextBlock.getHtmlFromTextBlocks(textBlocks);
@@ -531,10 +531,20 @@ class Compile {
 		let elements = $("#Frame").nextUntil(".btn11");
 
 		let charWidth = elements[1].offsetWidth / elements[1].innerText.length;
-		let charHeight = elements[1].offsetHeight;
+		let lineHeight = elements[1].offsetHeight;
 		let topOffset = parseInt(elements[0].style.top);
+		let topTolerance = 5;
 
-		//TODO finish
+		let output = "";
+
+		for(let i = 0; i < elements.length; i++) {
+			let elementCharIndex = Math.round(parseInt(elements.eq(i).css("left")) / charWidth);
+			let elementLineIndex = Math.round((parseInt(elements.eq(i).css("top")) - topOffset) / charWidth);
+
+			output = TextUtils.replaceAt(output, elements.eq(i).text(), elementCharIndex, elementLineIndex);
+		}
+
+		console.log(output);
 	}
 
 	static getPreferenceQualifiersTextBlocks() {
