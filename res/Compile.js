@@ -1,4 +1,4 @@
-//v45
+//v46
 class Compile {
     static viewInNewTab(textBlocks, tabTitle) {
         let html = "<style>body {margin: 0px;}</style>" + TextBlock.getHtmlFromTextBlocks(textBlocks);
@@ -531,7 +531,7 @@ class Compile {
 		let elements = $("#Frame").nextUntil(".btn11");
 
 		let charWidth = 5;//elements[1].children().first().offsetWidth / elements[1].text().trim().length;
-		let lineHeight = 15;//elements[1].offsetHeight;
+		let lineHeight = 14;//elements[1].offsetHeight;
 		let topOffset = parseInt(elements[0].style.top);
 
 		let output = "";
@@ -541,11 +541,6 @@ class Compile {
 			let elementLineIndex = Math.round((parseInt(elements.eq(i).css("top")) - topOffset) / lineHeight);
 
 			if(elementCharIndex < 0 || elementLineIndex < 0) {
-				continue;
-			}
-
-			if(i > 30) {
-				console.log(elements.eq(i));
 				continue;
 			}
 
