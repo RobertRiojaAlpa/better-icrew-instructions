@@ -1,4 +1,4 @@
-//v48
+//v49
 class Compile {
     static viewInNewTab(textBlocks, tabTitle) {
         let html = "<style>body {margin: 0px;}</style>" + TextBlock.getHtmlFromTextBlocks(textBlocks);
@@ -528,10 +528,10 @@ class Compile {
     }
 
 	static getSlpRequestDataTextBlocks() {
-		let elements = $("#Frame").nextUntil(".btn11").not("div:has(table)");
+		let elements = $("#Frame").nextUntil(".btn11")");
 
-		let charWidth = 5;//elements[1].children().first().offsetWidth / elements[1].text().trim().length;
-		let lineHeight = 14;//elements[1].offsetHeight;
+		let charWidth = 5;
+		let lineHeight = 14.5;
 		let topOffset = parseInt(elements[0].style.top);
 
 		let output = "";
@@ -545,11 +545,34 @@ class Compile {
 			let elementLineIndex = Math.round((parseInt(elements.eq(i).css("top")) - topOffset) / lineHeight);
 
 			if(elementCharIndex < 0 || elementLineIndex < 0) {
-				console.log(elements.eq(i));
 				continue;
 			}
 
-			output = TextUtils.replaceAt(output, elements.eq(i).text().trim(), elementCharIndex, elementLineIndex);
+			//Handle tables as a special case
+			if(elements.eq(i).find("table").length) {
+				let table = elements.eq(i).find("table");
+				
+				let rows = table.find("tr");
+				let numColumns = rows.eq(0).children().length;
+				let cells = table.find("th, td");
+				let lineCharIndex = 0;
+
+				for(let j = 0; j < rows.length; j++) {
+					let cellsInRow = rows.eq(j).find("th, td");
+
+					for(let k = 0; k < cellsInRow.length; k++) {
+						let cellText = cellsInRow.eq(k).text().trim();
+
+						output = TextUtils.replaceAt(output, cellText, elementCharIndex + lineCharIndex, elementLineIndex + j);
+						
+						lineCharIndex += cellText.length;
+					}
+
+					lineCharIndex = 0;
+				}
+			} else {
+				output = TextUtils.replaceAt(output, elements.eq(i).text().trim(), elementCharIndex, elementLineIndex);
+			}
 		}
 
 		console.log(output);
