@@ -1,4 +1,4 @@
-//v40
+//v41
 class Compile {
     static viewInNewTab(textBlocks, tabTitle) {
         let html = "<style>body {margin: 0px;}</style>" + TextBlock.getHtmlFromTextBlocks(textBlocks);
@@ -549,7 +549,7 @@ class Compile {
 				break;
 			}
 
-			output = TextUtils.replaceAt(output, elements.eq(i).text(), elementCharIndex, elementLineIndex);
+			output = TextUtils.replaceAt(output, elements.eq(i).text().trim(), elementCharIndex, elementLineIndex);
 		}
 
 		console.log(output);
