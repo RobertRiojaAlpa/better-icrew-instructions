@@ -1,4 +1,4 @@
-//v61
+//v62
 class Compile {
     static viewInNewTab(textBlocks, tabTitle) {
         let html = "<style>body {margin: 0px;}</style>" + TextBlock.getHtmlFromTextBlocks(textBlocks);
@@ -531,7 +531,7 @@ class Compile {
 		//All inner-most elements, excluding tables
 		let elements = $("#Frame").nextUntil(".btn11").not("*:has(table)").find("*:not(:has(*))");
 		//Add back in tables
-		elements.add($("#Frame").nextUntil(".btn11").find("table"));
+		elements = elements.add($("#Frame").nextUntil(".btn11").find("table"));
 
 		let charWidth = 5;
 		let lineHeight = 14;
