@@ -1,4 +1,4 @@
-//v58
+//v59
 class Compile {
     static viewInNewTab(textBlocks, tabTitle) {
         let html = "<style>body {margin: 0px;}</style>" + TextBlock.getHtmlFromTextBlocks(textBlocks);
@@ -555,11 +555,11 @@ class Compile {
 				let rows = table.find("tr");
 				let lineCharIndex = 0;
 				let numColumns = rows.eq(0).children().length;
-				let columnWidths = new Array();
+				let columnWidths = new Array(numColumns);
 
-				for(let j = 1; j < numColumns + 1; j++) {
+				for(let j = 0; j < numColumns; j++) {
 					//Save the columns width based on the longest cell
-					columnWidths[j] = Math.max(...table.find("th:nth-child(" + j + "), td:nth-child(" + j + ")").map((i, e) => $(e).text().trim().length).get()) + 1;
+					columnWidths[j] = Math.max(...table.find("th:nth-child(" + (j + 1) + "), td:nth-child(" + (j + 1) + ")").map((i, e) => $(e).text().trim().length).get()) + 1;
 					console.log(columnWidths[j]);
 				}
 
@@ -568,13 +568,10 @@ class Compile {
 
 					for(let k = 0; k < cellsInRow.length; k++) {
 						let cellText = cellsInRow.eq(k).text().trim().padEnd(columnWidths[k], " ");
-						console.log(columnWidths[k]);
-						console.log(cellText);
+						
 						output = TextUtils.replaceAt(output, cellText, elementCharIndex + lineCharIndex, elementLineIndex + j);
 						
 						lineCharIndex += cellText.length;
-
-						break;
 					}
 
 					lineCharIndex = 0;
