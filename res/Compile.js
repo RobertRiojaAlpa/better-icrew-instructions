@@ -1,4 +1,4 @@
-//v42
+//v43
 class Compile {
     static viewInNewTab(textBlocks, tabTitle) {
         let html = "<style>body {margin: 0px;}</style>" + TextBlock.getHtmlFromTextBlocks(textBlocks);
@@ -530,8 +530,8 @@ class Compile {
 	static getSlpRequestDataTextBlocks() {
 		let elements = $("#Frame").nextUntil(".btn11");
 
-		let charWidth = 7;//elements[1].children().first().offsetWidth / elements[1].text().trim().length;
-		let lineHeight = elements[1].offsetHeight;
+		let charWidth = 6;//elements[1].children().first().offsetWidth / elements[1].text().trim().length;
+		let lineHeight = 16;//elements[1].offsetHeight;
 		let topOffset = parseInt(elements[0].style.top);
 		let topTolerance = 5;
 
