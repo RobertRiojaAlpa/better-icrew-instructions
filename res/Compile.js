@@ -1,4 +1,4 @@
-//v49
+//v50
 class Compile {
     static viewInNewTab(textBlocks, tabTitle) {
         let html = "<style>body {margin: 0px;}</style>" + TextBlock.getHtmlFromTextBlocks(textBlocks);
@@ -528,7 +528,7 @@ class Compile {
     }
 
 	static getSlpRequestDataTextBlocks() {
-		let elements = $("#Frame").nextUntil(".btn11")");
+		let elements = $("#Frame").nextUntil(".btn11");
 
 		let charWidth = 5;
 		let lineHeight = 14.5;
