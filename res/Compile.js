@@ -1,4 +1,4 @@
-//v39
+//v40
 class Compile {
     static viewInNewTab(textBlocks, tabTitle) {
         let html = "<style>body {margin: 0px;}</style>" + TextBlock.getHtmlFromTextBlocks(textBlocks);
@@ -543,6 +543,10 @@ class Compile {
 
 			if(elementCharIndex < 0 || elementLineIndex < 0) {
 				continue;
+			}
+
+			if(i > 30) {
+				break;
 			}
 
 			output = TextUtils.replaceAt(output, elements.eq(i).text(), elementCharIndex, elementLineIndex);
