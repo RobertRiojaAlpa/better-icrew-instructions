@@ -1,4 +1,4 @@
-//v59
+//v60
 class Compile {
     static viewInNewTab(textBlocks, tabTitle) {
         let html = "<style>body {margin: 0px;}</style>" + TextBlock.getHtmlFromTextBlocks(textBlocks);
@@ -528,11 +528,11 @@ class Compile {
     }
 
 	static getSlpRequestDataTextBlocks() {
-		let elements = $("#Frame").nextUntil(".btn11");
+		let elements = $("#Frame").nextUntil(".btn11").not("*:has(table)").find("*:not(:has(*))");
 
 		let charWidth = 5;
 		let lineHeight = 14;
-		let topOffset = parseInt(elements[0].style.top);
+		let topOffset = parseInt($("#Frame").next().css("top"));
 
 		let output = "";
 
@@ -540,9 +540,12 @@ class Compile {
 			if(elements.eq(i).css("visibility") != "visible") {
 				continue;
 			}
+
+			let elementLeft = elements.eq(i).parents().map((i, e) => parseInt($(e).css("left")) || 0).get().reduce((sum, current) => sum + current, 0);
+			let elementTop = elements.eq(i).parents().map((i, e) => parseInt($(e).css("top")) || 0).get().reduce((sum, current) => sum + current, 0);
 			
-			let elementCharIndex = Math.round(parseInt(elements.eq(i).css("left")) / charWidth);
-			let elementLineIndex = Math.round((parseInt(elements.eq(i).css("top")) - topOffset) / lineHeight);
+			let elementCharIndex = Math.round(elementLeft / charWidth);
+			let elementLineIndex = Math.round((elementTop - topOffset) / lineHeight);
 
 			if(elementCharIndex < 0 || elementLineIndex < 0) {
 				continue;
