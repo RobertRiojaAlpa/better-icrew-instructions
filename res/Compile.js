@@ -1,4 +1,4 @@
-//v50
+//v51
 class Compile {
     static viewInNewTab(textBlocks, tabTitle) {
         let html = "<style>body {margin: 0px;}</style>" + TextBlock.getHtmlFromTextBlocks(textBlocks);
@@ -531,7 +531,7 @@ class Compile {
 		let elements = $("#Frame").nextUntil(".btn11");
 
 		let charWidth = 5;
-		let lineHeight = 14.5;
+		let lineHeight = 14;
 		let topOffset = parseInt(elements[0].style.top);
 
 		let output = "";
@@ -553,15 +553,22 @@ class Compile {
 				let table = elements.eq(i).find("table");
 				
 				let rows = table.find("tr");
-				let numColumns = rows.eq(0).children().length;
-				let cells = table.find("th, td");
 				let lineCharIndex = 0;
+				let columnWidths = new Array(rows.eq(0).children().length);
 
 				for(let j = 0; j < rows.length; j++) {
 					let cellsInRow = rows.eq(j).find("th, td");
 
 					for(let k = 0; k < cellsInRow.length; k++) {
-						let cellText = cellsInRow.eq(k).text().trim();
+						let cellText = cellsInRow.eq(k).text().trim() + " ";
+
+						//Save the columns width based on the first row
+						if(j == 0) {
+							columnWidths[k] = cellText.length;
+						//Make sure the cell is as wide as the column
+						} else {
+							cellText = cellText.padEnd(columnWidths[k], " ")
+						}
 
 						output = TextUtils.replaceAt(output, cellText, elementCharIndex + lineCharIndex, elementLineIndex + j);
 						
