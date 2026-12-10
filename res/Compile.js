@@ -1,4 +1,4 @@
-//v57
+//v58
 class Compile {
     static viewInNewTab(textBlocks, tabTitle) {
         let html = "<style>body {margin: 0px;}</style>" + TextBlock.getHtmlFromTextBlocks(textBlocks);
@@ -568,7 +568,8 @@ class Compile {
 
 					for(let k = 0; k < cellsInRow.length; k++) {
 						let cellText = cellsInRow.eq(k).text().trim().padEnd(columnWidths[k], " ");
-
+						console.log(columnWidths[k]);
+						console.log(cellText);
 						output = TextUtils.replaceAt(output, cellText, elementCharIndex + lineCharIndex, elementLineIndex + j);
 						
 						lineCharIndex += cellText.length;
