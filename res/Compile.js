@@ -1,4 +1,4 @@
-//v46
+//v47
 class Compile {
     static viewInNewTab(textBlocks, tabTitle) {
         let html = "<style>body {margin: 0px;}</style>" + TextBlock.getHtmlFromTextBlocks(textBlocks);
@@ -537,6 +537,10 @@ class Compile {
 		let output = "";
 
 		for(let i = 0; i < elements.length; i++) {
+			if(elements.eq(i).css("visibility") != "visible") {
+				continue;
+			}
+			
 			let elementCharIndex = Math.round(parseInt(elements.eq(i).css("left")) / charWidth);
 			let elementLineIndex = Math.round((parseInt(elements.eq(i).css("top")) - topOffset) / lineHeight);
 
