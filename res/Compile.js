@@ -1,4 +1,4 @@
-//v63
+//v64
 class Compile {
     static viewInNewTab(textBlocks, tabTitle) {
         let html = "<style>body {margin: 0px;}</style>" + TextBlock.getHtmlFromTextBlocks(textBlocks);
@@ -529,7 +529,7 @@ class Compile {
 
 	static getSlpRequestDataTextBlocks() {
 		//All inner-most elements, excluding tables
-		let elements = $("#Frame").nextUntil(".btn11").not("*:has(table)").find("*:not(:has(*))");
+		let elements = $("#Frame").nextUntil(".btn11").not("*:has(table)").find("*:not(:has(*))").not("option:not(:selected)");
 		//Add back in tables
 		elements = elements.add($("#Frame").nextUntil(".btn11").find("table"));
 
