@@ -1,8 +1,9 @@
-//v1
+//v2
 class TextBlock {
-    constructor(text, startOnNewPage = false) {
+    constructor(text, startOnNewPage = false, data = {}) {
         this.text = text;
         this.startOnNewPage = startOnNewPage;
+        this.data = data;
     }
 
     static getTextFromTextBlocks(textBlocks) {
