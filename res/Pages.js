@@ -1,4 +1,4 @@
-//v11
+//v12
 class Pages {
     static get UNKNOWN() { return "Unknown"; }
 
@@ -108,6 +108,7 @@ class Pages {
                || page === Pages.MOTV_DATA
                || page === Pages.SICK_OCCURRENCES
                || page === Pages.ROTS_HISTORY
+			   || page === Pages.SLP_REQUESTS
                || page === Pages.RPH_DATA
                || page === Pages.MPI_DATA
                || page === Pages.$23M7_DATA;
