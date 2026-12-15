@@ -1,4 +1,4 @@
-//v65
+//v66
 class Compile {
     static viewInNewTab(textBlocks, tabTitle) {
         let html = "<style>body {margin: 0px;}</style>" + TextBlock.getHtmlFromTextBlocks(textBlocks);
@@ -591,7 +591,7 @@ class Compile {
 			}
 		}
 
-		console.log(output);
+		return [new TextBlock(output, false, { page: Pages.SLP_REQUEST_DATA })];
 	}
 
 	static getPreferenceQualifiersTextBlocks() {
@@ -599,7 +599,7 @@ class Compile {
 		text = TextUtils.skipUntil(text, "   ");
 		text = TextUtils.outputIncluding(text, "END OF DISPLAY");
 		
-		return [new TextBlock(text, true)];
+		return [new TextBlock(text, false, { page: Pages.PREFERENCE_QUALIFIERS })];
 	}
 
     static getRphTextBlocks() {
