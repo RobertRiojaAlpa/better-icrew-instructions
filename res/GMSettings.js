@@ -1,4 +1,4 @@
-//v39
+//v40
 class GMSettings {
     static GMSetting = class {
         constructor(name, defaultValue) {
@@ -134,6 +134,11 @@ class GMSettings {
     static get COMPILED_ROTS_HISTORY_ACTION() { return new this.GMSetting("compiledRotsHistoryAction", ""); }
     static get COMPILED_ROTS_HISTORY_RUNNING() { return new this.GMSetting("compiledRotsHistoryRunning", false); }
     static get COMPILED_ROTS_HISTORY_VALUE() { return new this.GMSetting("compiledRotsHistoryValue", []); }
+
+	static get COMPILED_SLP_REQUESTS_LIST() { return new this.GMSetting("compiledSlpRequestsList", []); }
+    static get COMPILED_SLP_REQUESTS_ACTION() { return new this.GMSetting("compiledSlpRequestsAction", ""); }
+    static get COMPILED_SLP_REQUESTS_RUNNING() { return new this.GMSetting("compiledSlpRequestsRunning", false); }
+    static get COMPILED_SLP_REQUESTS_VALUE() { return new this.GMSetting("compiledSlpRequestsValue", []); }
 
     static get COMPILED_23M7_ACTION() { return new this.GMSetting("compiled23m7Action", ""); }
     static get COMPILED_23M7_RUNNING() { return new this.GMSetting("compiled23m7Running", false); }
