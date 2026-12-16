@@ -1,4 +1,4 @@
-//v66
+//v67
 class Compile {
     static viewInNewTab(textBlocks, tabTitle) {
         let html = "<style>body {margin: 0px;}</style>" + TextBlock.getHtmlFromTextBlocks(textBlocks);
@@ -541,6 +541,7 @@ class Compile {
 		let charWidth = 5;
 		let lineHeight = 14;
 		let topOffset = parseInt($("#Frame").next().css("top"));
+		let leftOffset = Math.min(...elements.map((i, e) => parseInt($(e).css("left")) || 0));
 
 		let output = "";
 
@@ -552,7 +553,7 @@ class Compile {
 			let elementLeft = elements.eq(i).parents().map((i, e) => parseInt($(e).css("left")) || 0).get().reduce((sum, current) => sum + current, 0);
 			let elementTop = elements.eq(i).parents().map((i, e) => parseInt($(e).css("top")) || 0).get().reduce((sum, current) => sum + current, 0);
 			
-			let elementCharIndex = Math.round(elementLeft / charWidth);
+			let elementCharIndex = Math.round((elementLeft - leftOffset) / charWidth);
 			let elementLineIndex = Math.round((elementTop - topOffset) / lineHeight);
 
 			if(elementCharIndex < 0 || elementLineIndex < 0) {
