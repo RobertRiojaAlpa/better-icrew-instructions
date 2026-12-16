@@ -1,4 +1,4 @@
-//v71
+//v72
 class Compile {
     static viewInNewTab(textBlocks, tabTitle) {
         let html = "<style>body {margin: 0px;}</style>" + TextBlock.getHtmlFromTextBlocks(textBlocks);
@@ -550,7 +550,6 @@ class Compile {
 		let lineHeight = 14;
 		let topOffset = parseInt($("#Frame").next().css("top"));
 		let leftOffset = Math.min(...elements.map((i, e) => getTotalLeft(e)).filter((i, e) => e > 0));
-		console.log(leftOffset);
 
 		let output = "";
 
