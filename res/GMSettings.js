@@ -1,4 +1,4 @@
-//v40
+//v41
 class GMSettings {
     static GMSetting = class {
         constructor(name, defaultValue) {
@@ -11,15 +11,16 @@ class GMSettings {
         }
 
         async set(value) {
-            return await GM.setValue(this.name, value);
+            await GM.setValue(this.name, value);
+			return value;
         }
 
-        delete() {
-            GM.deleteValue(this.name);
+        async delete() {
+            await GM.deleteValue(this.name);
         }
 
 		async addValueChangeListener(callback) {
-            return GM.addValueChangeListener(this.name, callback);
+            return await GM.addValueChangeListener(this.name, callback);
 		}
     }
 
