@@ -1,4 +1,4 @@
-//v52
+//v53
 class PageActions {
 	static async continuityFunction(page) {
 		if(await PageResolver.getPage(Menus.getMenu()) !== page) {
@@ -110,11 +110,14 @@ class PageActions {
 				await GMSettings.COMPILED_SCHS_DATA_RUNNING.set(false);
 				await GMSettings.COMPILED_SCHS_DATA_AND_MOTS_RUNNING.set(false);
 				await GMSettings.COMPILED_SCHS_DATA_AND_MOTV_RUNNING.set(false);
+				await GMSettings.COMPILED_SCHS_DATA_AND_SICK_RUNNING.set(false);
 				await GMSettings.COMPILED_SCHS_HISTORY_RUNNING.set(false);
 				await GMSettings.COMPILED_ROTATION_RUNNING.set(false);
 				await GMSettings.COMPILED_MOTS_RUNNING.set(false);
 				await GMSettings.COMPILED_MOTV_RUNNING.set(false);
+				await GMSettings.COMPILED_SICK_RUNNING.set(false);
 				await GMSettings.COMPILED_ROTS_HISTORY_RUNNING.set(false);
+				await GMSettings.COMPILED_SLP_REQUESTS_RUNNING.set(false);
 				await GMSettings.COMPILED_23M7_RUNNING.set(false);
 
 				await GMSettings.COMPILED_MANY_SCHS_DATA_AND_MOTS_RUNNING.set(false);
