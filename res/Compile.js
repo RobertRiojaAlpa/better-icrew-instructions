@@ -1,4 +1,4 @@
-//v70
+//v71
 class Compile {
     static viewInNewTab(textBlocks, tabTitle) {
         let html = "<style>body {margin: 0px;}</style>" + TextBlock.getHtmlFromTextBlocks(textBlocks);
@@ -536,7 +536,7 @@ class Compile {
 			return $(e).parents().map((i, e) => parseInt($(e).css("top")) || 0).get().reduce((sum, current) => sum + current, 0);
 		}
 		
-		let elements = $("#Frame").nextUntil(".btn11");
+		let elements = $("#Frame").nextUntil($(".btn11").prev());
 		//Exclude tables
 		elements = elements.not("*:has(table)");
 		//Get innermost children (leaves of the tree)
