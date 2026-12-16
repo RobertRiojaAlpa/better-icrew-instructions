@@ -1,4 +1,4 @@
-//v67
+//v68
 class Compile {
     static viewInNewTab(textBlocks, tabTitle) {
         let html = "<style>body {margin: 0px;}</style>" + TextBlock.getHtmlFromTextBlocks(textBlocks);
@@ -528,6 +528,14 @@ class Compile {
     }
 
 	static getSlpRequestDataTextBlocks() {
+		function getTotalLeft(e) {
+			return $(e).parents().map((i, e) => parseInt($(e).css("left")) || 0).get().reduce((sum, current) => sum + current, 0);
+		}
+		
+		function getTotalTop(e) {
+			return $(e).parents().map((i, e) => parseInt($(e).css("top")) || 0).get().reduce((sum, current) => sum + current, 0);
+		}
+		
 		let elements = $("#Frame").nextUntil(".btn11");
 		//Exclude tables
 		elements = elements.not("*:has(table)");
@@ -541,7 +549,7 @@ class Compile {
 		let charWidth = 5;
 		let lineHeight = 14;
 		let topOffset = parseInt($("#Frame").next().css("top"));
-		let leftOffset = Math.min(...elements.map((i, e) => parseInt($(e).css("left")) || 0));
+		let leftOffset = Math.min(...elements.map((i, e) => getTotalLeft(e)));
 
 		let output = "";
 
@@ -550,8 +558,8 @@ class Compile {
 				continue;
 			}
 
-			let elementLeft = elements.eq(i).parents().map((i, e) => parseInt($(e).css("left")) || 0).get().reduce((sum, current) => sum + current, 0);
-			let elementTop = elements.eq(i).parents().map((i, e) => parseInt($(e).css("top")) || 0).get().reduce((sum, current) => sum + current, 0);
+			let elementLeft = getTotalLeft(elements.eq(i));
+			let elementTop = getTotalTop(elements.eq(i));
 			
 			let elementCharIndex = Math.round((elementLeft - leftOffset) / charWidth);
 			let elementLineIndex = Math.round((elementTop - topOffset) / lineHeight);
