@@ -1,4 +1,4 @@
-//v42
+//v43
 class GMSettings {
     static GMSetting = class {
         constructor(name, defaultValue) {
@@ -195,7 +195,6 @@ class GMSettings {
     static get PAGE_VALUE_ROTS_ROTATION_NUMBER() { return new this.GMSetting("pageValueRotsRotationNumber", ""); }
     static get PAGE_VALUE_ROTS_START_DATE() { return new this.GMSetting("pageValueRotsStartDate", ""); }
 	
-    static get PAGE_VALUE_SLP_SELECTION_NAME() { return new this.GMSetting("pageValueSlpSelectionName", ""); }
     static get PAGE_VALUE_SLP_SELECTION_EMPLOYEE_NUMBER() { return new this.GMSetting("pageValueSlpSelectionEmployeeNumber", ""); }
 	
     static get PAGE_VALUE_SLP_REQUESTS_TYPE() { return new this.GMSetting("pageValueSlpRequestsType", ""); }
