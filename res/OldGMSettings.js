@@ -1,4 +1,4 @@
-//v4
+//v5
 class OldGMSettings {
     static SettingMigration = class {
         constructor(oldValue, newValue, versionChanged) {
@@ -145,6 +145,8 @@ class OldGMSettings {
     static get PRE_3_0_PAGE_VALUE_MOTV_EMPLOYEE_NUMBER() { return new this.SettingMigration("pageValueMotvEmployeeNumber", "pageValueMotvDataEmployeeNumber", "3.0"); }
     static get PRE_3_0_PAGE_VALUE_MOTV_BEGIN_BID_PERIOD() { return new this.SettingMigration("pageValueMotvBeginBidPeriod", "pageValueMotvDataBeginBidPeriod", "3.0"); }
     static get PRE_3_0_PAGE_VALUE_MOTV_CURRENT_BID_PERIOD() { return new this.SettingMigration("pageValueMotvCurrentBidPeriod", "pageValueMotvDataCurrentBidPeriod", "3.0"); }
+    
+    static get PRE_4_11_PAGE_VALUE_SAVE_ALL_SCHS_DATA_LIST() { return new this.SettingMigration("saveAllSchsDataList", "compiledListList", "4.11"); }
 
     static ALL_MIGRATIONS() { return Object.entries(Object.getOwnPropertyDescriptors(OldGMSettings))
                                          .filter(([key, descriptor]) => typeof descriptor.get === "function")
