@@ -1,4 +1,4 @@
-//v45
+//v46
 class GMSettings {
     static GMSetting = class {
         constructor(name, defaultValue) {
@@ -158,6 +158,7 @@ class GMSettings {
 
     static get COMPILED_LIST_LIST() { return new this.GMSetting("compiledListList", []); }
     static get COMPILED_LIST_TYPE() { return new this.GMSetting("compiledListType", ""); }
+    static get COMPILED_LIST_RUNNING() { return new this.GMSetting("compiledListRunning", false); }
 
     //Page settings
     static get PAGE_VALUE_SCHS_BID_PERIOD() { return new this.GMSetting("pageValueSchsBidPeriod", ""); }
