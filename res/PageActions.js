@@ -1,4 +1,4 @@
-//v53
+//v54
 class PageActions {
 	static async continuityFunction(page) {
 		if(await PageResolver.getPage(Menus.getMenu()) !== page) {
@@ -126,7 +126,7 @@ class PageActions {
 				await GMSettings.COMPILED_MANY_SCHS_HISTORY_RUNNING.set(false);
 				await GMSettings.COMPILED_MANY_SCHS_HISTORY_LIST.set([]);
 				
-				await GMSettings.SAVE_ALL_SCHS_DATA_LIST.set([]);
+				await GMSettings.COMPILED_LIST_LIST.set([]);
 
 				await GMSettings.DATE_SEARCH_RUNNING.set(false);
 				await GMSettings.$23M7_SEARCH_RUNNING.set(false);
