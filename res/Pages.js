@@ -1,4 +1,4 @@
-//v12
+//v13
 class Pages {
     static get UNKNOWN() { return "Unknown"; }
 
@@ -117,6 +117,11 @@ class Pages {
     static hasCompileMany(page) {
         return page === Pages.SCHS;
     }
+
+	static hasCompileList(page) {
+		return page === Pages.SCHS
+			   || page === Pages.MOTS;
+	}
 
     static hasDateSearch(page) {
         return page === Pages.DTC_DATA
